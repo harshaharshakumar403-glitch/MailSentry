@@ -1,0 +1,5 @@
+nt("===================================")
+print("      MailSentry Insight")
+print(" Enterprise Email Analytics System")
+print("===================================")
+print("Project Started Successfully!")

@@ -1,0 +1,116 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <h2>📧 MailSentry Insight™ Dashboard</h2>
+    <p>Enterprise Email Intelligence & Analytics Engine</p>
+
+    <!-- Dashboard Cards -->
+    <div class="cards">
+
+        <div class="card total">
+            <h3>Total Emails</h3>
+            <h1>150</h1>
+        </div>
+
+        <div class="card sales">
+            <h3>Sales Leads</h3>
+            <h1>35</h1>
+        </div>
+
+        <div class="card support">
+            <h3>Support</h3>
+            <h1>40</h1>
+        </div>
+
+        <div class="card invoice">
+            <h3>Invoices</h3>
+            <h1>25</h1>
+        </div>
+
+        <div class="card hr">
+            <h3>HR</h3>
+            <h1>15</h1>
+        </div>
+
+        <div class="card spam">
+            <h3>Spam</h3>
+            <h1>35</h1>
+        </div>
+
+    </div>
+
+    <!-- Charts -->
+    <div class="charts">
+
+        <div class="chart-box">
+            <h3>Category Distribution</h3>
+            <img src="{{ url_for('static', filename='images/pie_chart.png') }}" alt="Pie Chart">
+        </div>
+
+        <div class="chart-box">
+            <h3>Emails Per Day</h3>
+            <img src="{{ url_for('static', filename='images/line_chart.png') }}" alt="Line Chart">
+        </div>
+
+        <div class="chart-box">
+            <h3>Top 5 Senders</h3>
+            <img src="{{ url_for('static', filename='images/bar_chart.png') }}" alt="Bar Chart">
+        </div>
+
+    </div>
+
+    <!-- Recent Emails -->
+    <div class="table-section">
+
+        <h3>Recent Emails</h3>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Email ID</th>
+                    <th>Sender</th>
+                    <th>Subject</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>1</td>
+                    <td>john@example.com</td>
+                    <td>Invoice Payment</td>
+                    <td>Invoice</td>
+                    <td>07-07-2026</td>
+                </tr>
+
+                <tr>
+                    <td>2</td>
+                    <td>support@company.com</td>
+                    <td>Issue Report</td>
+                    <td>Support</td>
+                    <td>07-07-2026</td>
+                </tr>
+
+                <tr>
+                    <td>3</td>
+                    <td>hr@company.com</td>
+                    <td>Interview Schedule</td>
+                    <td>HR</td>
+                    <td>07-07-2026</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

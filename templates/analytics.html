@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h2>📊 MailSentry Insight Analytics Dashboard</h2>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="charts">
+
+    <div class="chart-box">
+        <h3>Category Distribution</h3>
+        <canvas id="pieChart" width="300" height="300"></canvas>
+    </div>
+
+    <div class="chart-box">
+        <h3>Top 5 Senders</h3>
+        <canvas id="barChart" width="300" height="300"></canvas>
+    </div>
+
+    <div class="chart-box">
+        <h3>Emails Per Day</h3>
+        <canvas id="lineChart" width="500" height="250"></canvas>
+    </div>
+
+</div>
+
+<script>
+
+new Chart(document.getElementById("pieChart"),{
+    type:"pie",
+    data:{
+        labels:["Sales","Support","Invoice","HR","Internal","Spam"],
+        datasets:[{
+            data:[22,52,1,4,21,8]
+        }]
+    }
+});
+
+new Chart(document.getElementById("barChart"),{
+    type:"bar",
+    data:{
+        labels:["Amazon","Google","Microsoft","HR","Support"],
+        datasets:[{
+            label:"Emails",
+            data:[25,18,12,10,8]
+        }]
+    }
+});
+
+new Chart(document.getElementById("lineChart"),{
+    type:"line",
+    data:{
+        labels:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
+        datasets:[{
+            label:"Emails",
+            data:[12,18,15,20,25,30,22],
+            fill:false
+        }]
+    }
+});
+
+</script>
+
+{% endblock %}

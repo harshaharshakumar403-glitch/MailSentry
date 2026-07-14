@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MailSentry Insight Dashboard</title>
+
+    <style>
+
+        body{
+            margin:0;
+            padding:30px;
+            background:#eef3f8;
+            font-family:Segoe UI,Arial,sans-serif;
+        }
+
+        h1{
+            text-align:center;
+            color:#003366;
+            font-size:40px;
+            margin-bottom:30px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+            box-shadow:0px 8px 25px rgba(0,0,0,.2);
+            border-radius:10px;
+            overflow:hidden;
+        }
+
+        th{
+            background:#0d6efd;
+            color:white;
+            padding:18px;
+            font-size:20px;
+            border:2px solid white;
+        }
+
+        td{
+            padding:18px;
+            font-size:17px;
+            border:1px solid #dcdcdc;
+        }
+
+        tr:nth-child(odd){
+            background:#ffffff;
+        }
+
+        tr:nth-child(even){
+            background:#f4f9ff;
+        }
+
+        tr:hover{
+            background:#d9ecff;
+            transition:0.3s;
+        }
+
+        .high{
+            color:blue;
+            font-weight:bold;
+            font-size:18px;
+        }
+
+        .medium{
+            color:orange;
+            font-weight:bold;
+            font-size:18px;
+        }
+
+        .low{
+            color:green;
+            font-weight:bold;
+            font-size:18px;
+        }
+
+        .spam{
+            color:red;
+            font-weight:bold;
+        }
+
+        .invoice{
+            color:#0d6efd;
+            font-weight:bold;
+        }
+
+        .support{
+            color:orange;
+            font-weight:bold;
+        }
+
+        .hr{
+            color:purple;
+            font-weight:bold;
+        }
+
+        .internal{
+            color:green;
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>📧 MailSentry Insight Dashboard</h1>
+
+<table>
+
+<tr>
+    <th>Sender</th>
+    <th>Subject</th>
+    <th>Risk Level</th>
+    <th>Category</th>
+</tr>
+
+{% for email in emails %}
+
+<tr>
+
+<td>{{ email.Sender }}</td>
+
+<td>{{ email.Subject }}</td>
+
+<td>
+
+{% if email.Risk=="High Risk" %}
+<span class="high">{{ email.Risk }}</span>
+
+{% elif email.Risk=="Medium Risk" %}
+<span class="medium">{{ email.Risk }}</span>
+
+{% else %}
+<span class="low">{{ email.Risk }}</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+{% if email.Category=="Spam" %}
+<span class="spam">{{ email.Category }}</span>
+
+{% elif email.Category=="Invoice" %}
+<span class="invoice">{{ email.Category }}</span>
+
+{% elif email.Category=="Support" %}
+<span class="support">{{ email.Category }}</span>
+
+{% elif email.Category=="HR" %}
+<span class="hr">{{ email.Category }}</span>
+
+{% else %}
+<span class="internal">{{ email.Category }}</span>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+
+</html>

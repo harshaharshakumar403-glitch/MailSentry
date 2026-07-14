@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MailSentry Insight™</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>📧 MailSentry</h2>
+
+        <a href="/">Dashboard</a>
+        <a href="/emails">Emails</a>
+        <a href="/analytics">Analytics</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <!-- Top Navigation -->
+        <div class="topbar">
+            <h1>MailSentry Insight™ Dashboard</h1>
+        </div>
+
+        <!-- Page Content -->
+        {% block content %}
+        {% endblock %}
+
+    </div>
+
+</body>
+</html>
